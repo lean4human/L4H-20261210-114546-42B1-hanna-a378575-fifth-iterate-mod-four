@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114546-42B1-hanna-a378575-fifth-iterate-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A378575. It satisfies\n$$\nA(x)=x+xA^{\\circ 5}(x),\n$$\nwhere $A^{\\circ 5}(x)=A(A(A(A(A(x)))))$ is the fifth compositional iterate of $A$. Is it true that for every natural number $n\\ge 1$,\n$$\na(n)\\equiv 1\\pmod{4}\\,?\n$$",
+          "title": "Hanna’s modulo 4 conjecture for the coefficients of OEIS A378575",
+          "value": "The congruence determines every positive-degree coefficient modulo 4 for a generating series defined by repeated composition."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A378575 的普通生成级数。它满足\n$$\nA(x)=x+xA^{\\circ 5}(x),\n$$\n其中 $A^{\\circ 5}(x)=A(A(A(A(A(x)))))$ 是 $A$ 与自身的五重复合。是否对每个满足 $n\\ge 1$ 的自然数，均有\n$$\na(n)\\equiv 1\\pmod{4}\\,?\n$$",
+          "title": "Hanna 关于 OEIS A378575 五重自复合生成级数的模 4 猜想",
+          "value": "这一同余刻画了由反复复合定义的生成级数中每个正次项系数模 4 的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A378575, COMMENTS (%C), “Conjecture: a(n) == 1 (mod 4) for n >= 1.” The series and the compositional iterate are specified in NAME and FORMULA (%F) (1), with offset 1 in OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Hanna posed the coefficient congruence in OEIS A378575. The TrureTuring team proved the full congruence in D5.S1.Recurrence.Parity.ShiftedIterateFixedPointCongruence.hanna_conjecture_five at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "b1faa4221226cbc58158986c809c7150961515a2",
+        "sha256": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258"
+      },
+      "state": "preparing",
+      "target_digest": "33227e5d335816d994c217cce58af84b9ac300e62561c002c8eab5d741d44938"
+    }
+  }
 }
