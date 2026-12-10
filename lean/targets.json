@@ -24,6 +24,30 @@
           "value": "这一同余刻画了由反复复合定义的生成级数中每个正次项系数模 4 的值。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one is included and index zero is normalized to zero. The zero-fold iterate is the identity X, as specified in the source.",
+        "correspondence": {
+          "conclusion": "For every admissible A and natural n ≥ 1, the coefficient of xⁿ in A has integer remainder 1 modulo 4.",
+          "correspondence": "The pinned existence and uniqueness declarations identify every admissible A with generatingSeries 5. Thus the positive-index coefficient assertion is exactly Hanna's conjecture.",
+          "definitions": "PowerSeries ℤ gives the integer series. The iterate starts from X and substitutes A into the previous iterate at each successor. The coefficient map reads a(n).",
+          "hypotheses": "The expansion starts at n = 1 and implies zero constant term. FORMULA (1) gives the shifted equation. The coefficient index is a natural number n ≥ 1.",
+          "reviewer": "site-review-RMtGSurb-PoBtPbdssKMDbD7FOlo_87xSxsvntvADT8",
+          "scope": "This target covers the sole conjecture of A378575. OEIS A378576 poses the independent sixfold iterate and modulus 5 instance.",
+          "source_statement": "A378575 COMMENTS asks for the residue-one claim modulo 4 at all positive indices. NAME and FORMULA (1) specify the generating series and its shifted fifth self-composition."
+        },
+        "dependencies": "The frozen target uses Mathlib PowerSeries. The cited proof uses generating_unique at five and hanna_conjecture_five at the fixed TrureTuring revision.",
+        "domains": "The ring is ℤ[[x]], its coefficients are integers, and both the coefficient index and the helper's iteration count are natural numbers.",
+        "evidence": {
+          "audit_sha256": "a430e6dfc7b61b6229d9bb00d6dd259514a7e2ff3bac0f142bdaea9e670284cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b57bf6da09b3726c48660e20a2b4868cdb842a482cb03aed0e35e5d93b444616"
+        },
+        "nonvacuity": "The fixed generating_equation at five supplies a normalized series satisfying the identity. Its first coefficient is 1 and the source starts at that degree.",
+        "preparer": "site-publication-b1faa4221226cbc58158986c809c7150961515a2",
+        "reviewer": "site-review-RMtGSurb-PoBtPbdssKMDbD7FOlo_87xSxsvntvADT8",
+        "source_sha256": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258",
+        "target_digest": "33227e5d335816d994c217cce58af84b9ac300e62561c002c8eab5d741d44938"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b1faa4221226cbc58158986c809c7150961515a2",
         "sha256": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33227e5d335816d994c217cce58af84b9ac300e62561c002c8eab5d741d44938"
     }
   }
