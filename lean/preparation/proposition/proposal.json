@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A378575.",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are integers, $A(0)=0$",
+      "id": "zero-constant",
+      "lean_fragment": "PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $A^{\\circ 5}(x)=A(A(A(A(A(x)))))$ is the fifth compositional iterate of $A$.",
+      "id": "fifth-self-composition",
+      "lean_fragment": "private noncomputable def hannaA378575Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (hannaA378575Iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It satisfies\n$$\nA(x)=x+xA^{\\circ 5}(x),\n$$",
+      "id": "shifted-fixed-point",
+      "lean_fragment": "A = PowerSeries.X + PowerSeries.X * hannaA378575Iterate A 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every natural number $n\\ge 1$,\n$$\na(n)\\equiv 1\\pmod{4}\\,?\n$$",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 4 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1faa4221226cbc58158986c809c7150961515a2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target records the zero constant term and shifted fixed-point equation and states the residue claim for every positive natural index.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A378575 dated 1 December 2024. TrureTuring supplies the later formal proof at the pinned hanna_conjecture_five declaration.",
+      "motivation": "The conjecture asks for a uniform modulo 4 law for all positive-degree coefficients of a generating series defined by a shifted fifth self-composition.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A378575. It satisfies\n$$\nA(x)=x+xA^{\\circ 5}(x),\n$$\nwhere $A^{\\circ 5}(x)=A(A(A(A(A(x)))))$ is the fifth compositional iterate of $A$. Is it true that for every natural number $n\\ge 1$,\n$$\na(n)\\equiv 1\\pmod{4}\\,?\n$$",
+      "title": "Hanna’s modulo 4 conjecture for the coefficients of OEIS A378575"
+    },
+    "zh": {
+      "contribution": "冻结命题明确写出零常数项和生成方程，并对每个正自然数下标断言对应系数模 4 余 1。",
+      "credit": "Paul D. Hanna 在署期 2024 年 12 月 1 日的 OEIS A378575 条目中提出猜想。后续形式化证明归于 TrureTuring 的固定声明 hanna_conjecture_five。",
+      "motivation": "这一猜想要求确定普通生成级数全部正次项系数的模 4 余数。该级数由带一次移位的五重自复合方程定义。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A378575 的普通生成级数。它满足\n$$\nA(x)=x+xA^{\\circ 5}(x),\n$$\n其中 $A^{\\circ 5}(x)=A(A(A(A(A(x)))))$ 是 $A$ 与自身的五重复合。是否对每个满足 $n\\ge 1$ 的自然数，均有\n$$\na(n)\\equiv 1\\pmod{4}\\,?\n$$",
+      "title": "Hanna 关于 OEIS A378575 五重自复合生成级数的模 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114546-42B1-hanna-a378575-fifth-iterate-mod-four",
+  "review_scope": {
+    "boundary_cases": "Index one is included and index zero is normalized to zero. The zero-fold iterate is the identity X, as specified in the source.",
+    "correspondence": {
+      "conclusion": "For every admissible A and natural n ≥ 1, the coefficient of xⁿ in A has integer remainder 1 modulo 4.",
+      "correspondence": "The pinned existence and uniqueness declarations identify every admissible A with generatingSeries 5. Thus the positive-index coefficient assertion is exactly Hanna's conjecture.",
+      "definitions": "PowerSeries ℤ gives the integer series. The iterate starts from X and substitutes A into the previous iterate at each successor. The coefficient map reads a(n).",
+      "hypotheses": "The expansion starts at n = 1 and implies zero constant term. FORMULA (1) gives the shifted equation. The coefficient index is a natural number n ≥ 1.",
+      "reviewer": "site-review-RMtGSurb-PoBtPbdssKMDbD7FOlo_87xSxsvntvADT8",
+      "scope": "This target covers the sole conjecture of A378575. OEIS A378576 poses the independent sixfold iterate and modulus 5 instance.",
+      "source_statement": "A378575 COMMENTS asks for the residue-one claim modulo 4 at all positive indices. NAME and FORMULA (1) specify the generating series and its shifted fifth self-composition."
+    },
+    "dependencies": "The frozen target uses Mathlib PowerSeries. The cited proof uses generating_unique at five and hanna_conjecture_five at the fixed TrureTuring revision.",
+    "domains": "The ring is ℤ[[x]], its coefficients are integers, and both the coefficient index and the helper's iteration count are natural numbers.",
+    "nonvacuity": "The fixed generating_equation at five supplies a normalized series satisfying the identity. Its first coefficient is 1 and the source starts at that degree.",
+    "preparer": "site-publication-b1faa4221226cbc58158986c809c7150961515a2",
+    "reviewer": "site-review-RMtGSurb-PoBtPbdssKMDbD7FOlo_87xSxsvntvADT8",
+    "source_sha256": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258",
+    "target_digest": "33227e5d335816d994c217cce58af84b9ac300e62561c002c8eab5d741d44938"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A378575, COMMENTS (%C), “Conjecture: a(n) == 1 (mod 4) for n >= 1.” The series and the compositional iterate are specified in NAME and FORMULA (%F) (1), with offset 1 in OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Hanna posed the coefficient congruence in OEIS A378575. The TrureTuring team proved the full congruence in D5.S1.Recurrence.Parity.ShiftedIterateFixedPointCongruence.hanna_conjecture_five at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "b1faa4221226cbc58158986c809c7150961515a2",
+    "sha256": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258"
+  },
+  "source_digest": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258",
+  "sources": {
+    "README.md": {
+      "sha256": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate noncomputable def hannaA378575Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (hannaA378575Iterate A k).subst A\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + PowerSeries.X * hannaA378575Iterate A 5 →\n    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 4 = 1\n",
+    "state": "preparing",
+    "target_digest": "33227e5d335816d994c217cce58af84b9ac300e62561c002c8eab5d741d44938"
+  },
+  "target_id": "proposition"
+}

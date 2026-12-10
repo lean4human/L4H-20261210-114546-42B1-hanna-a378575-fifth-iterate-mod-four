@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero bypasses the congruence and is fixed to zero by normalization. Degree one is the first claimed coefficient.",
+      "clause": "integer-series",
+      "conclusion": "For every A meeting the two assumptions, the conclusion is the source congruence for its positive-index coefficients.",
+      "definitions": "PowerSeries ℤ represents the integer ordinary generating series. PowerSeries.coeff n extracts its coefficient a(n) in degree n.",
+      "dependencies": "Mathlib defines the coefficient map. The fixed TrureTuring generatingSeries and generating_unique identify the universally bound series with the source series.",
+      "hypotheses": "The expansion starts at degree one, which entails zero constant coefficient. FORMULA (1) restricts the outer binder to the named series.",
+      "nonvacuity": "At count five, the fixed generating_equation declaration supplies a normalized integer power series satisfying the shifted equation.",
+      "quantifiers": "The outer quantifier ranges over every integer formal power series A, with the subsequent normalization and equation selecting the admissible series.",
+      "scope_and_credit": "Hanna specifies the generating series in OEIS A378575. TrureTuring later supplies the Lean existence and uniqueness statements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth coefficient is supplied by normalization and falls outside the modular assertion. The bound includes n = 1.",
+      "clause": "zero-constant",
+      "conclusion": "The next antecedent fixes A by the shifted equation, after which the conclusion applies to each positive degree.",
+      "definitions": "For a formal power series, A(0) is the coefficient of x⁰. The source summation starts at one, making this value zero.",
+      "dependencies": "PowerSeries.constantCoeff denotes the constant coefficient. The h0 argument of the pinned generating_unique has the same type.",
+      "hypotheses": "The normalization is implicit in the positive-index expansion. Lean makes it explicit as constantCoeff A = 0.",
+      "nonvacuity": "The first and final conjuncts of generating_equation at five witness the two series assumptions simultaneously.",
+      "quantifiers": "The first antecedent applies to the same A bound by the outer quantifier and used in the fixed-point equation.",
+      "scope_and_credit": "The normalized expansion is in Hanna's OEIS definition. The fixed TrureTuring declaration establishes existence of an admissible series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count zero the helper returns the identity X. At count one, substitution gives A. This agrees with the source convention A⁰(x) = x.",
+      "clause": "fifth-self-composition",
+      "conclusion": "The fivefold compositional iterate is the series multiplied by X in the defining equation used in the congruence target.",
+      "definitions": "The zero-fold iterate is X. Each successor substitutes A into the previous iterate, yielding five nested copies of A at count five.",
+      "dependencies": "The fixed module's iterate_zero and iterate_agree exhibit the base and recursive substitution steps for the upstream iterate.",
+      "hypotheses": "The inner series used at each step is the same A with zero constant term, so substitution denotes formal power series composition.",
+      "nonvacuity": "The fixed generating_equation at five uses this iterate on generatingSeries 5 and exhibits an admissible normalized series.",
+      "quantifiers": "The iterate helper recurses on a natural count k while fixing the same A. The target uses the helper exactly at count five.",
+      "scope_and_credit": "Hanna's NAME spells out five applications. The sixfold iterate belongs to the separate conjecture A378576.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor X shifts degrees by one. The separate X term fixes the first coefficient to 1, since the iterate has zero constant term.",
+      "clause": "shifted-fixed-point",
+      "conclusion": "The defining identity is the second antecedent. The conclusion is the source residue claim for every positive coefficient of its solution.",
+      "definitions": "X represents the variable x. The right side is X plus X multiplied by the fifth compositional iterate of A.",
+      "dependencies": "The equation uses Mathlib series operations. The fixed generating_equation and generating_unique declarations cover the exact right-hand side.",
+      "hypotheses": "FORMULA (1) is exactly this identity in the ring of formal power series. The expansion already fixes the constant term to zero.",
+      "nonvacuity": "At count five, generating_equation exhibits a normalized fixed point. The pinned generating_unique identifies every normalized fixed point with it.",
+      "quantifiers": "The equation constrains every A in the outer binder together with zero constant coefficient. The count is the fixed numeral five.",
+      "scope_and_credit": "The identity is Hanna's FORMULA (1). TrureTuring later provides formal existence and uniqueness for the shifted fixed point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint n = 1 is included and n = 0 is excluded. Remainder one is canonical for positive modulus 4, independent of the coefficient's sign.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The Lean target affirms the conjectured residue at every positive index. The pinned theorem establishes the same positive direction.",
+      "definitions": "The coefficient map gives a(n). Integer remainder equal to one for positive modulus four expresses congruence to one modulo four.",
+      "dependencies": "After generating_unique identifies A with generatingSeries 5, coeff_mk changes the coefficient to a 5 n. The fixed hanna_conjecture_five gives its remainder.",
+      "hypotheses": "The two conditions on A identify the source series. The only hypothesis on n is 1 ≤ n, matching the source's positive index range.",
+      "nonvacuity": "The series generatingSeries 5 satisfies both antecedents and the positive index range contains 1, so the conditional universal claim has instances.",
+      "quantifiers": "The conclusion quantifies all natural indices n ≥ 1 after the two assumptions on A. This is the full domain of the source conjecture.",
+      "scope_and_credit": "Hanna proposed the assertion in COMMENTS. TrureTuring's pinned hanna_conjecture_five proves it for all positive indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b57bf6da09b3726c48660e20a2b4868cdb842a482cb03aed0e35e5d93b444616",
+  "repository": "lean4human/L4H-20261210-114546-42B1-hanna-a378575-fifth-iterate-mod-four",
+  "reviewer_operation": "site-review-RMtGSurb-PoBtPbdssKMDbD7FOlo_87xSxsvntvADT8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A378575 NAME and FORMULA (1) specify the normalized ordinary generating series and its fifth compositional iterate. COMMENTS contains the sole conjecture and OFFSET starts at one. The frozen excerpts bind the domain, zero constant term, iteration, fixed-point identity and universal modular conclusion to the exact Lean text. The fixed existence and uniqueness declarations identify Hanna's named series with any Lean series meeting the two antecedents. The remaining formulas and examples are identities or data. A378576 poses its own sixfold modulo five claim and has its own permanent ID.",
+  "source_digest": "f74e377ebe6d45f63fd0d58a05618ed10798f2bc5fca2dc6c02ce5bdfd5d3258",
+  "target_id": "proposition"
+}
